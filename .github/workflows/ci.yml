@@ -1,0 +1,17 @@
+# 二期大作业 CI 模板（GitHub Actions）
+# 用法：把本文件移动到仓库的 .github/workflows/ci.yml
+# 每次 push / PR 自动运行：单元测试 + 四场历史洪水回归检查
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+      - name: 单元测试与四场洪水回归（含水量平衡和 DC 门禁）
+        run: python -m pytest tests/ -q
